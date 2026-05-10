@@ -1,0 +1,323 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+.wrap{
+  background:#0d1117;
+  border:0.5px solid var(--color-border-tertiary);
+  border-radius:var(--border-radius-lg);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  height:580px;
+  font-family:var(--font-sans);
+}
+
+.topbar{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  background:#080b10;
+  border-bottom:0.5px solid #21262d;
+  flex-shrink:0;
+}
+.avatar{
+  width:32px;height:32px;border-radius:8px;
+  background:#00d4aa;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.agent-name{font-size:14px;font-weight:500;color:#e6edf3;}
+.agent-sub{font-size:11px;color:#8b949e;margin-top:1px;}
+.status{margin-right:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:#3fb950;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#3fb950;}
+
+.toolsbar{
+  display:flex;align-items:center;gap:6px;
+  padding:7px 16px;
+  background:#161b22;
+  border-bottom:0.5px solid #21262d;
+  overflow-x:auto;scrollbar-width:none;
+  flex-shrink:0;
+}
+.tool-chip{
+  padding:2px 10px;border-radius:20px;
+  font-size:11px;color:#00d4aa;
+  background:rgba(0,212,170,.08);
+  border:0.5px solid rgba(0,212,170,.2);
+  white-space:nowrap;
+}
+
+.messages{
+  flex:1;overflow-y:auto;
+  padding:16px;
+  display:flex;flex-direction:column;gap:16px;
+  scrollbar-width:thin;scrollbar-color:#21262d transparent;
+}
+
+.welcome{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;height:100%;text-align:center;
+}
+.welcome-icon{font-size:36px;}
+.welcome-title{font-size:18px;font-weight:500;color:#e6edf3;}
+.welcome-sub{font-size:13px;color:#8b949e;max-width:300px;line-height:1.6;}
+.examples{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:4px;}
+.ex-btn{
+  padding:6px 14px;border-radius:20px;
+  border:0.5px solid #30363d;background:#161b22;
+  font-size:12px;color:#8b949e;cursor:pointer;
+  font-family:var(--font-sans);transition:all .18s;
+}
+.ex-btn:hover{border-color:#00d4aa;color:#00d4aa;background:rgba(0,212,170,.05);}
+
+.msg-group{display:flex;flex-direction:column;gap:8px;animation:up .25s ease;}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.user-row{display:flex;justify-content:flex-end;}
+.user-bubble{
+  background:#1c2333;
+  border:0.5px solid #30363d;
+  border-radius:16px 16px 4px 16px;
+  padding:12px 16px;
+  max-width:80%;
+  font-size:15px;
+  line-height:1.65;
+  color:#e6edf3;
+  direction:rtl;
+  word-break:break-word;
+}
+
+.steps-wrap{display:flex;flex-direction:column;gap:5px;}
+.step{
+  display:flex;align-items:flex-start;gap:8px;
+  padding:8px 12px;border-radius:6px;
+  font-size:13px;line-height:1.5;
+  animation:fadeIn .2s ease;
+  direction:rtl;
+  word-break:break-word;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.step-thought{background:rgba(240,165,0,.1);border-right:3px solid #f0a500;color:#f0c542;}
+.step-tool   {background:rgba(0,212,170,.08);border-right:3px solid #00d4aa;color:#2dd4b4;}
+.step-result {background:rgba(63,185,80,.08);border-right:3px solid #3fb950;color:#4ade80;}
+.step-error  {background:rgba(248,81,73,.1); border-right:3px solid #f85149;color:#f87171;}
+.step-label{font-weight:500;font-size:11px;opacity:.7;white-space:nowrap;flex-shrink:0;}
+.step-text{opacity:.95;flex:1;}
+
+.agent-row{display:flex;justify-content:flex-start;}
+.agent-bubble{
+  background:#161b22;
+  border:0.5px solid #30363d;
+  border-radius:4px 16px 16px 16px;
+  padding:14px 18px;
+  max-width:85%;
+  font-size:15px;
+  line-height:1.75;
+  color:#e6edf3;
+  direction:rtl;
+  word-break:break-word;
+}
+.agent-label{
+  font-size:11px;color:#00d4aa;
+  margin-bottom:6px;font-weight:500;
+  letter-spacing:.5px;
+}
+
+.typing{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px;background:#161b22;
+  border-radius:8px;width:fit-content;
+  font-size:13px;color:#8b949e;
+  border:0.5px solid #21262d;
+}
+.dots span{
+  display:inline-block;width:5px;height:5px;
+  border-radius:50%;background:#00d4aa;
+  animation:blink 1s ease-in-out infinite;
+}
+.dots span:nth-child(2){animation-delay:.15s}
+.dots span:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+.inputbar{
+  padding:12px 16px;
+  background:#080b10;
+  border-top:0.5px solid #21262d;
+  flex-shrink:0;
+}
+.input-row{
+  display:flex;align-items:flex-end;gap:8px;
+  background:#161b22;
+  border:0.5px solid #30363d;
+  border-radius:12px;
+  padding:8px 10px;
+  transition:border-color .2s;
+}
+.input-row:focus-within{border-color:#00d4aa;}
+#inp{
+  flex:1;background:transparent;border:none;outline:none;
+  color:#e6edf3;font-family:var(--font-sans);font-size:15px;
+  resize:none;min-height:24px;max-height:100px;line-height:1.5;
+  direction:rtl;
+}
+#inp::placeholder{color:#8b949e;}
+#sbtn{
+  background:#00d4aa;border:none;border-radius:8px;
+  padding:7px 14px;color:#080b10;font-size:16px;font-weight:500;
+  cursor:pointer;flex-shrink:0;transition:opacity .2s;
+}
+#sbtn:hover:not(:disabled){opacity:.85;}
+#sbtn:disabled{opacity:.3;cursor:not-allowed;}
+.hint{text-align:center;font-size:11px;color:#8b949e;margin-top:6px;}
+</style>
+
+<div class="wrap">
+  <h2 class="sr-only">واجهة Ollama Agent الذكي مع Claude AI</h2>
+
+  <div class="topbar">
+    <div class="avatar">🤖</div>
+    <div>
+      <div class="agent-name">Ollama Agent</div>
+      <div class="agent-sub">Django · Claude AI</div>
+    </div>
+    <div class="status">
+      <div class="status-dot"></div>
+      متصل
+    </div>
+  </div>
+
+  <div class="toolsbar">
+    <span style="font-size:11px;color:#8b949e;white-space:nowrap;">أدوات:</span>
+    <div class="tool-chip">🧮 calculator</div>
+    <div class="tool-chip">📅 datetime</div>
+    <div class="tool-chip">🔡 text_tool</div>
+    <div class="tool-chip">🌐 web_search</div>
+    <div class="tool-chip">📁 file_tool</div>
+  </div>
+
+  <div class="messages" id="msgs">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">🧠</div>
+      <div class="welcome-title">Ollama AI Agent</div>
+      <div class="welcome-sub">Agent ذكي بيشتغل على Django + Claude. اسأله أي حاجة.</div>
+      <div class="examples">
+        <button class="ex-btn" onclick="useEx(this)">كم ناتج 1234 × 5678؟</button>
+        <button class="ex-btn" onclick="useEx(this)">النهارده إيه التاريخ؟</button>
+        <button class="ex-btn" onclick="useEx(this)">100 كيلومتر كم ميل؟</button>
+        <button class="ex-btn" onclick="useEx(this)">اعكس النص: مرحبا بالعالم</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="inputbar">
+    <div class="input-row">
+      <textarea id="inp" rows="1" placeholder="اسأل الـ agent أي حاجة..."></textarea>
+      <button id="sbtn" onclick="send()">↑</button>
+    </div>
+    <div class="hint">Enter للإرسال · Shift+Enter لسطر جديد</div>
+  </div>
+</div>
+
+<script>
+const msgs = document.getElementById('msgs');
+const inp = document.getElementById('inp');
+const sbtn = document.getElementById('sbtn');
+let welcome = document.getElementById('welcome');
+let history = [];
+
+const SYSTEM = `أنت AI Agent ذكي اسمك Ollama Agent.
+لديك tools: calculator, datetime, text_tool, web_search, file_tool.
+اتبع هذا التنسيق دائماً:
+THOUGHT: [تفكيرك]
+TOOL: [اسم الأداة أو none]
+TOOL_INPUT: [المدخل]
+RESULT: [النتيجة]
+ANSWER: [إجابتك الكاملة للمستخدم بالعربي]`;
+
+inp.addEventListener('keydown', e => {
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}
+});
+inp.addEventListener('input', () => {
+  inp.style.height='auto';
+  inp.style.height=Math.min(inp.scrollHeight,100)+'px';
+});
+
+function useEx(b){inp.value=b.textContent;send();}
+
+function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+async function send(){
+  const msg=inp.value.trim();
+  if(!msg||sbtn.disabled)return;
+  if(welcome){welcome.remove();welcome=null;}
+
+  const g=document.createElement('div');
+  g.className='msg-group';
+
+  g.innerHTML=`<div class="user-row"><div class="user-bubble">${escH(msg)}</div></div>`;
+  const stepsEl=document.createElement('div');
+  stepsEl.className='steps-wrap';
+  g.appendChild(stepsEl);
+
+  const tyEl=document.createElement('div');
+  tyEl.className='typing';
+  tyEl.innerHTML=`<span>Agent يفكر</span><div class="dots"><span></span><span></span><span></span></div>`;
+  g.appendChild(tyEl);
+
+  msgs.appendChild(g);
+  msgs.scrollTop=msgs.scrollHeight;
+  inp.value='';inp.style.height='auto';sbtn.disabled=true;
+
+  try{
+    const messages=[...history,{role:'user',content:msg}];
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages})
+    });
+    const data=await res.json();
+    const raw=data.content?.[0]?.text||'';
+    tyEl.remove();
+
+    const get=(key,next)=>{const m=raw.match(new RegExp(key+':\\s*(.+?)(?=\\n'+next+':|$)','s'));return m?m[1].trim():null;};
+    const thought=get('THOUGHT','TOOL');
+    const tool=(get('TOOL','TOOL_INPUT')||'none').toLowerCase();
+    const toolInput=get('TOOL_INPUT','RESULT');
+    const result=get('RESULT','ANSWER');
+    const answer=raw.match(/ANSWER:\s*([\s\S]+)/)?.[1]?.trim()||raw;
+
+    if(thought) addStep(stepsEl,'thought','💭','تفكير',thought);
+    if(tool&&tool!=='none'){
+      addStep(stepsEl,'tool','🛠','أداة: '+tool,toolInput||'');
+      if(result&&result!=='N/A') addStep(stepsEl,'result','✅','نتيجة',result);
+    }
+
+    const agRow=document.createElement('div');
+    agRow.className='agent-row';
+    agRow.innerHTML=`<div class="agent-bubble"><div class="agent-label">◈ Agent</div>${escH(answer)}</div>`;
+    g.appendChild(agRow);
+
+    history.push({role:'user',content:msg});
+    history.push({role:'assistant',content:answer});
+    if(history.length>20)history=history.slice(-20);
+  }catch(e){
+    tyEl.remove();
+    const agRow=document.createElement('div');
+    agRow.className='agent-row';
+    agRow.innerHTML=`<div class="agent-bubble"><div class="agent-label">◈ Agent</div><span style="color:#f87171">خطأ في الاتصال.</span></div>`;
+    g.appendChild(agRow);
+  }
+
+  msgs.scrollTop=msgs.scrollHeight;
+  sbtn.disabled=false;inp.focus();
+}
+
+function addStep(container,type,icon,label,text){
+  const s=document.createElement('div');
+  s.className='step step-'+type;
+  s.innerHTML=`<span class="step-label">${icon} ${label}:</span><span class="step-text">${escH(text)}</span>`;
+  container.appendChild(s);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+</script>
